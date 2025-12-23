@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Golf - Card Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Main Menu -->
+    <div id="menu" class="screen active">
+      <div class="menu-container">
+        <h1 class="title">
+          <span class="title-word">GOLF</span>
+          <span class="title-subtitle">a card game for two</span>
+        </h1>
+        
+        <div class="menu-options">
+          <input type="text" id="playerName" placeholder="Your name" maxlength="15">
+          
+          <button id="createRoomBtn" class="btn btn-primary">Create New Game</button>
+          
+          <div class="divider">
+            <span>or</span>
+          </div>
+          
+          <div class="join-room">
+            <input type="text" id="roomCodeInput" placeholder="Room code" maxlength="6">
+            <button id="joinRoomBtn" class="btn btn-secondary">Join Game</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Waiting Room -->
+    <div id="waitingRoom" class="screen">
+      <div class="waiting-container">
+        <h2>Waiting Room</h2>
+        <div class="room-code-display">
+          <span class="label">Room Code:</span>
+          <span id="displayRoomCode" class="code">------</span>
+        </div>
+        <p class="instruction">Share this code with your friend</p>
+        
+        <div id="playersList" class="players-list"></div>
+        
+        <button id="startGameBtn" class="btn btn-primary" style="display:none;">Start Game</button>
+      </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="gameScreen" class="screen">
+      <div class="game-container">
+        <!-- Header -->
+        <div class="game-header">
+          <div class="player-info opponent-info">
+            <span class="player-name" id="opponentName">Opponent</span>
+            <span class="player-score" id="opponentScore">0</span>
+          </div>
+          
+          <div class="round-info">
+            <span id="roundNumber">Round 1</span>
+          </div>
+          
+          <div class="player-info your-info">
+            <span class="player-name" id="yourName">You</span>
+            <span class="player-score" id="yourScore">0</span>
+          </div>
+        </div>
+
+        <!-- Opponent's Cards -->
+        <div class="card-area opponent-area">
+          <div class="hand" id="opponentHand">
+            <div class="card-slot"><div class="card card-back"></div></div>
+            <div class="card-slot"><div class="card card-back"></div></div>
+            <div class="card-slot"><div class="card card-back"></div></div>
+            <div class="card-slot"><div class="card card-back"></div></div>
+            <div class="card-slot"><div class="card card-back"></div></div>
+            <div class="card-slot"><div class="card card-back"></div></div>
+          </div>
+        </div>
+
+        <!-- Center Area -->
+        <div class="center-area">
+          <div class="deck-area">
+            <div class="deck" id="deck">
+              <div class="card card-back deck-card"></div>
+              <span class="deck-label">Draw Pile</span>
+            </div>
+            
+            <div class="discard" id="discard">
+              <div class="card card-back" id="discardCard"></div>
+              <span class="deck-label">Discard</span>
+            </div>
+          </div>
+          
+          <div class="action-area">
+            <div id="turnIndicator" class="turn-indicator">Waiting...</div>
+            <div id="actionPrompt" class="action-prompt"></div>
+          </div>
+        </div>
+
+        <!-- Your Cards -->
+        <div class="card-area your-area">
+          <div class="hand" id="yourHand">
+            <div class="card-slot"><div class="card card-back"></div></div>
+            <div class="card-slot"><div class="card card-back"></div></div>
+            <div class="card-slot"><div class="card card-back"></div></div>
+            <div class="card-slot"><div class="card card-back"></div></div>
+            <div class="card-slot"><div class="card card-back"></div></div>
+            <div class="card-slot"><div class="card card-back"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Round End Screen -->
+    <div id="roundEndScreen" class="screen">
+      <div class="round-end-container">
+        <h2>Round Complete</h2>
+        <div id="roundResults" class="round-results"></div>
+        <button id="nextRoundBtn" class="btn btn-primary">Next Round</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
